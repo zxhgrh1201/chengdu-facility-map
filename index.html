@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成都公共服务设施一张图</title>
+
+  <!-- Leaflet 的样式表：地图控件、弹窗、缩放按钮的样子都靠它 -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <style>
+    /* 地图容器必须有明确高度，否则 Leaflet 算不出尺寸，会显示成一片空白 */
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+    }
+
+    #map {
+      height: 100%;
+    }
+
+    #legend {
+      position: absolute;
+      /* 脱离文档流，才能用 top/right 定位 */
+      top: 10px;
+      right: 10px;
+      z-index: 1000;
+      /* 必须大于地图的层级，否则被盖住 */
+      background: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .3);
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 地图就画在这个 div 里 -->
+  <div id="map"></div>
+  <div id="legend">
+    <h4>设施分类</h4>
+    <!-- 4 行勾选框稍后用 JS 生成，这里先空着 -->
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const legend = document.getElementById('legend')
+    const colorof = {
+      医疗: 'red',
+      教育: 'blue',
+      公园: 'green',
+      文化: 'orange'
+    }
+    const CATEGORIES = ['医疗', '教育', '公园', '文化'];
+    const pointLayer = {}
+    // 1. 创建地图对象，绑定到 #map 这个 div
+    //    setView 的两个数字是 [纬度, 经度]，注意纬度在前
+    //    30.6586, 104.0648 是成都天府广场附近，12 是缩放级别
+    const map = L.map('map').setView([30.6586, 104.0648], 12);
+
+    // 2. 底图（瓦片服务）
+    //    当前用 Esri 卫星影像：不需要 key，WGS84 坐标系，和后面要加的 OSM 数据完全一致
+    L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      { maxZoom: 19, attribution: 'Tiles &copy; Esri' }
+    ).addTo(map);
+    // async function loadData() {
+    //   // 取 → 解析 → 打印
+    //   const response = await (await fetch('data/poi.sample.geojson')).json();
+    //   console.log(response);
+    //   const l1 = L.geoJSON(response, {
+    //     pointToLayer: function (feature, lating) {
+    //       const color = colorof[feature.properties.category];
+    //       return L.circleMarker(lating, {
+    //         color: color,
+    //         radius: 7,
+    //         fillColor: color,
+    //         fillOpacity: 0.9
+    //       });
+    //     },
+    //     onEachFeature: function (feature, layer) {
+    //       layer.bindPopup(feature.properties.name);
+    //     }
+    //   }).addTo(map);
+    //   l1.bringToFront();
+    // }  
+    const l3 = {
+      pointToLayer: function (feature, lating) {
+        const color = colorof[feature.properties.category];
+        return L.circleMarker(lating, {
+          color: color,
+          radius: 7,
+          fillColor: color,
+          fillOpacity: 0.9
+        });
+      },
+      onEachFeature: function (feature, layer) {
+        layer.bindPopup(feature.properties.name);
+      }
+    }
+    async function tuli() {
+      const responses = await (await fetch('data/poi.sample.geojson')).json();
+      console.log(responses);
+      CATEGORIES.forEach(cat => {
+        const gouXuan = document.createElement('input')
+        gouXuan.type = 'checkbox'
+        gouXuan.id = cat
+        gouXuan.name = cat
+        gouXuan.checked = true
+        gouXuan.addEventListener('change', function (e) {
+          if (e.target.checked) {
+            map.addLayer(pointLayer[cat]);
+          } else {
+            map.removeLayer(pointLayer[cat]);
+          }
+        })
+        const tl = document.createElement('div')
+        const wenzi = document.createElement('span')
+        wenzi.textContent = cat
+        const yanse = document.createElement('span')
+        yanse.style.width = '12px'
+        yanse.style.height = '12px'
+        yanse.style.display = 'inline-block'
+        yanse.style.borderRadius = '50%'
+        yanse.style.backgroundColor = colorof[cat]
+        tl.appendChild(gouXuan)
+        tl.appendChild(yanse)
+        tl.appendChild(wenzi)
+        legend.appendChild(tl)
+        pointLayer[cat] = L.geoJSON(responses, {
+          ...l3,
+          filter: function (feature) {
+            return feature.properties.category === cat;
+          }
+        }).addTo(map);
+        pointLayer[cat].bringToFront();
+      })
+    }
+    async function loadDistrict() {
+      const dis = await (await fetch('data/chengdu_districts.json')).json();
+      console.log(dis);
+      const l2 = L.geoJSON(dis, {
+        style: function (featureg) {
+          return {
+            color: 'white',
+            weight: 1,
+            fillColor: 'red',
+            fillOpacity: 0.05
+          }
+        },
+        onEachFeature: function (feature, layer) {
+          layer.bindPopup(feature.properties.name);
+        }
+      }).addTo(map);
+      l2.bringToBack();
+    }
+    loadDistrict();
+    // loadData();
+    tuli();
+
+
+
+    // 备选 A：高德路网底图（不需要 key，但注意：GCJ-02 坐标系，和 WGS84 数据会有几百米偏移）
+    // 如果 Esri 也加载不出来，把下面三行的 // 去掉，并把上面 Esri 那三行注释掉
+    // L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}',
+    //   { subdomains: ['1', '2', '3', '4'], maxZoom: 18, attribution: '&copy; 高德地图' }
+    // ).addTo(map);
+
+    // 备选 B：天地图（需要申请 tk，CGCS2000 坐标系，和 WGS84 差在米级）
+    // L.tileLayer('https://t{s}.tianditu.gov.cn/vec_w/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0' +
+    //   '&LAYER=vec&STYLE=default&TILEMATRIXSET=w&FORMAT=tiles' +
+    //   '&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&tk=你的KEY',
+    //   { subdomains: ['0','1','2','3','4','5','6','7'], maxZoom: 18, attribution: '&copy; 天地图' }
+    // ).addTo(map);
+  </script>
+</body>
+
+</html>

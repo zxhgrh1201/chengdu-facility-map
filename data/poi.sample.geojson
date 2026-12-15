@@ -1,0 +1,34 @@
+{
+  "type": "FeatureCollection",
+  "name": "chengdu_poi_sample",
+  "note": "示例数据：点位为成都公开地标的大致位置（误差约 100~300 米），仅用于练习渲染与交互；真实数据待接入高德 POI 接口后替换。坐标系 WGS84。",
+  "features": [
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [104.0642, 30.6417] }, "properties": { "name": "四川大学华西医院", "category": "医疗", "kind": "hospital" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [104.0439, 30.6579] }, "properties": { "name": "四川省人民医院", "category": "医疗", "kind": "hospital" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [104.0736, 30.6644] }, "properties": { "name": "成都市第三人民医院", "category": "医疗", "kind": "hospital" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [104.0436, 30.6683] }, "properties": { "name": "成都中医药大学附属医院", "category": "医疗", "kind": "hospital" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [104.0110, 30.6840] }, "properties": { "name": "成都市妇女儿童中心医院", "category": "医疗", "kind": "hospital" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [104.0560, 30.6280] }, "properties": { "name": "成都市第一人民医院", "category": "医疗", "kind": "hospital" } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [104.0833, 30.6300] }, "properties": { "name": "四川大学（望江校区）", "category": "教育", "kind": "university" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [103.9270, 30.7480] }, "properties": { "name": "电子科技大学（清水河校区）", "category": "教育", "kind": "university" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [104.0730, 30.6400] }, "properties": { "name": "成都七中（林荫校区）", "category": "教育", "kind": "school" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [104.0700, 30.6600] }, "properties": { "name": "石室中学（文庙校区）", "category": "教育", "kind": "school" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [104.0480, 30.6900] }, "properties": { "name": "西南交通大学（九里校区）", "category": "教育", "kind": "university" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [104.1150, 30.7000] }, "properties": { "name": "成都理工大学", "category": "教育", "kind": "university" } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [104.0570, 30.6620] }, "properties": { "name": "人民公园", "category": "公园", "kind": "park" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [104.0330, 30.6600] }, "properties": { "name": "浣花溪公园", "category": "公园", "kind": "park" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [104.0930, 30.6320] }, "properties": { "name": "望江楼公园", "category": "公园", "kind": "park" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [104.0700, 30.5700] }, "properties": { "name": "桂溪生态公园", "category": "公园", "kind": "park" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [104.2000, 30.6300] }, "properties": { "name": "青龙湖湿地公园", "category": "公园", "kind": "park" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [103.9900, 30.7300] }, "properties": { "name": "金牛公园", "category": "公园", "kind": "park" } },
+
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [104.0640, 30.6560] }, "properties": { "name": "成都博物馆", "category": "文化", "kind": "museum" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [104.0630, 30.6700] }, "properties": { "name": "四川省图书馆", "category": "文化", "kind": "library" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [104.0660, 30.6590] }, "properties": { "name": "四川科技馆", "category": "文化", "kind": "museum" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [104.0130, 30.6810] }, "properties": { "name": "金沙遗址博物馆", "category": "文化", "kind": "museum" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [104.0280, 30.6600] }, "properties": { "name": "杜甫草堂博物馆", "category": "文化", "kind": "museum" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [104.0490, 30.6470] }, "properties": { "name": "成都武侯祠博物馆", "category": "文化", "kind": "museum" } }
+  ]
+}
